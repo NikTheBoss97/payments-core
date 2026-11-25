@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM settlement_missing_batches",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "872f3301611e5c5fd1f5a35f800da38dda8ac056266f4289de0c2f9345e9a10c"
+}
