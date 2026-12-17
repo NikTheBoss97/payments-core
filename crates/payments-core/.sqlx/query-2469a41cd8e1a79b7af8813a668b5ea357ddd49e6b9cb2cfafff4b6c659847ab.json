@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM settlement_fee_differences",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "2469a41cd8e1a79b7af8813a668b5ea357ddd49e6b9cb2cfafff4b6c659847ab"
+}

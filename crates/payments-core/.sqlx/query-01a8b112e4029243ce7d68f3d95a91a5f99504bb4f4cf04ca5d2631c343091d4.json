@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM settlement_uncaused_postings",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "01a8b112e4029243ce7d68f3d95a91a5f99504bb4f4cf04ca5d2631c343091d4"
+}

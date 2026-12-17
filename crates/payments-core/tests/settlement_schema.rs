@@ -1041,6 +1041,14 @@ async fn a_booked_batch_never_changes(pool: PgPool) -> TestResult {
     // As the owner, each table's triggers refuse.
     for (err, trigger, table) in [
         (
+            sqlx::query!("DELETE FROM settlement_batches")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_batches_append_only",
+            "settlement_batches",
+        ),
+        (
             sqlx::query!("UPDATE settlement_batches SET payout = payout")
                 .execute(&pool)
                 .await
@@ -1055,6 +1063,14 @@ async fn a_booked_batch_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_batches_no_truncate",
             "settlement_batches",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_batch_postings")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_batch_postings_append_only",
+            "settlement_batch_postings",
         ),
         (
             sqlx::query!("UPDATE settlement_batch_postings SET batch_id = batch_id")
@@ -1073,6 +1089,14 @@ async fn a_booked_batch_never_changes(pool: PgPool) -> TestResult {
             "settlement_batch_postings",
         ),
         (
+            sqlx::query!("DELETE FROM settlement_lines")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_lines_append_only",
+            "settlement_lines",
+        ),
+        (
             sqlx::query!("UPDATE settlement_lines SET fee = fee")
                 .execute(&pool)
                 .await
@@ -1087,6 +1111,14 @@ async fn a_booked_batch_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_lines_no_truncate",
             "settlement_lines",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_movement_steps")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_movement_steps_append_only",
+            "settlement_movement_steps",
         ),
         (
             sqlx::query!("UPDATE settlement_movement_steps SET amount = amount")
@@ -1105,6 +1137,14 @@ async fn a_booked_batch_never_changes(pool: PgPool) -> TestResult {
             "settlement_movement_steps",
         ),
         (
+            sqlx::query!("DELETE FROM settlement_capture_matches")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_capture_matches_append_only",
+            "settlement_capture_matches",
+        ),
+        (
             sqlx::query!("UPDATE settlement_capture_matches SET gross = gross")
                 .execute(&pool)
                 .await
@@ -1119,6 +1159,14 @@ async fn a_booked_batch_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_capture_matches_no_truncate",
             "settlement_capture_matches",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_refund_matches")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_refund_matches_append_only",
+            "settlement_refund_matches",
         ),
         (
             sqlx::query!("UPDATE settlement_refund_matches SET gross = gross")

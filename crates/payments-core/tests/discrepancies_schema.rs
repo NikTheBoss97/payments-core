@@ -737,6 +737,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
     // As the owner, each table's triggers refuse.
     for (err, trigger, table) in [
         (
+            sqlx::query!("DELETE FROM settlement_discrepancies")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_discrepancies_append_only",
+            "settlement_discrepancies",
+        ),
+        (
             sqlx::query!("UPDATE settlement_discrepancies SET kind = kind")
                 .execute(&pool)
                 .await
@@ -751,6 +759,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_discrepancies_no_truncate",
             "settlement_discrepancies",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_unmatched_lines")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_unmatched_lines_append_only",
+            "settlement_unmatched_lines",
         ),
         (
             sqlx::query!("UPDATE settlement_unmatched_lines SET net = net")
@@ -770,6 +786,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
             "settlement_unmatched_lines",
         ),
         (
+            sqlx::query!("DELETE FROM settlement_payout_differences")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_payout_differences_append_only",
+            "settlement_payout_differences",
+        ),
+        (
             sqlx::query!("UPDATE settlement_payout_differences SET amount = amount")
                 .execute(&pool)
                 .await
@@ -786,6 +810,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
             "settlement_payout_differences",
         ),
         (
+            sqlx::query!("DELETE FROM settlement_fee_differences")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_fee_differences_append_only",
+            "settlement_fee_differences",
+        ),
+        (
             sqlx::query!("UPDATE settlement_fee_differences SET agreed = agreed")
                 .execute(&pool)
                 .await
@@ -800,6 +832,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_fee_differences_no_truncate",
             "settlement_fee_differences",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_missing_batches")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_missing_batches_append_only",
+            "settlement_missing_batches",
         ),
         (
             sqlx::query!("UPDATE settlement_missing_batches SET cause = cause")
@@ -819,6 +859,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
             "settlement_missing_batches",
         ),
         (
+            sqlx::query!("DELETE FROM settlement_overdue_movements")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_overdue_movements_append_only",
+            "settlement_overdue_movements",
+        ),
+        (
             sqlx::query!("UPDATE settlement_overdue_movements SET as_of = as_of")
                 .execute(&pool)
                 .await
@@ -833,6 +881,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_overdue_movements_no_truncate",
             "settlement_overdue_movements",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_uncaused_postings")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_uncaused_postings_append_only",
+            "settlement_uncaused_postings",
         ),
         (
             sqlx::query!(
@@ -852,6 +908,14 @@ async fn a_discrepancy_never_changes(pool: PgPool) -> TestResult {
                 .expect_err("append-only"),
             "settlement_uncaused_postings_no_truncate",
             "settlement_uncaused_postings",
+        ),
+        (
+            sqlx::query!("DELETE FROM settlement_discrepancy_steps")
+                .execute(&pool)
+                .await
+                .expect_err("append-only"),
+            "settlement_discrepancy_steps_append_only",
+            "settlement_discrepancy_steps",
         ),
         (
             sqlx::query!("UPDATE settlement_discrepancy_steps SET kind = kind")
